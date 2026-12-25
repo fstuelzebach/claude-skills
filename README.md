@@ -41,6 +41,7 @@ The two are intertwined: skills define the method, Notion gives it continuity. A
 | `plan-next` | Yes (booking) | Only when the user asks: recommend 2–3 ready tasks, the user picks tasks + time slots, Claude books them in the Notion calendar (the only place task pages are created); optional parallel tracks + task packets |
 | `push-tasks` | Yes | Ticks Notion pages of done tasks and reads the calendar (`--agenda`: today's dated tasks = the session goal). Never creates pages for open tasks — pages exist only for calendar slots |
 | `push-docs` | Yes | Push canonical project docs (ROADMAPs, dashboard, CLAUDE.md, …) to Notion as a generated, read-only mirror |
+| `research-playbook` | Yes | Run a portfolio research project the same way every time, like an Ansible playbook: a project inventory plus five phases with gates (understand → test with pre-registered variants → the user decides → paper run → go-live). Notion is the cockpit, the repo computes. Includes the backtest acceptance rules (random books, block bootstrap, multiple testing) and the rules for working with several sessions |
 
 ---
 
@@ -139,6 +140,11 @@ The generic skills read all project-specific paths from this section. No secrets
 | docs_push_script | `python tools/notion_push_docs.py` |
 | docs_push_config | `conf/notion_mirror.toml` |
 | tasks_push_script | `python tools/notion_push_tasks.py` |
+
+### Research
+| key | value |
+|---|---|
+| research_inventory | `docs/research_playbook/INVENTORY.md` |
 ```
 
 > Skip the Notion Integration table entirely if you're not using Notion.
